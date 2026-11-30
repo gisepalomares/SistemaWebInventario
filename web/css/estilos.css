@@ -1,0 +1,1557 @@
+/* =====================================================================
+   JD&A Electro Speed - Estilos globales (se usan en TODAS las páginas)
+   Aquí viven los colores, la barra de navegación, el pie de página y los
+   botones, para que inicio, catálogo y las demás pantallas se vean igual.
+   ===================================================================== */
+
+:root {
+    --es-oscuro: #212529;
+    --es-oscuro-suave: #343a40;
+    --es-texto: #2b2f33;
+    --es-texto-suave: #6c757d;
+    --es-borde: #c8c8c8;
+    --es-fondo: #f4f4f4;
+    --es-fondo-alt: #eaeaea;
+    --es-blanco: #ffffff;
+    --es-radio: 2px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--es-fondo);
+    color: var(--es-texto);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Control de superposición ---------- */
+
+main {
+    flex: 1 0 auto;
+    position: relative;
+    z-index: 1;
+    padding-top: 85px;
+}
+
+.seccion-marcas,
+.seccion-categorias,
+.seccion-proceso {
+    position: relative;
+    z-index: 1;
+}
+
+/* Esquinas casi rectas en todos los componentes */
+.btn, .card, .form-control, .form-select, .badge, .alert {
+    border-radius: var(--es-radio);
+}
+
+/* ---------- Textos de apoyo ---------- */
+.etiqueta {
+    margin-bottom: .6rem;
+    color: var(--es-texto-suave);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+/* ---------- Barra de navegación ---------- */
+.navbar-es {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1030;
+
+    padding-top: .85rem;
+    padding-bottom: .85rem;
+
+    background-color: var(--es-oscuro);
+    border-bottom: 1px solid #000;
+}
+
+.navbar-es .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.navbar-es .navbar-brand i {
+    font-size: 1.2rem;
+}
+
+.navbar-es .nav-link {
+    color: rgba(255, 255, 255, .72);
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.navbar-es .nav-link:hover,
+.navbar-es .nav-link:focus,
+.navbar-es .nav-link.active {
+    color: #fff;
+}
+
+@media (min-width: 992px) {
+    .navbar-es .nav-link.active {
+        box-shadow: inset 0 -2px 0 #fff;
+    }
+}
+
+/* Acceso del personal (barra superior) */
+.navbar-es .nav-link.enlace-personal {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+@media (min-width: 992px) {
+    .navbar-es .nav-link.enlace-personal {
+        margin-left: .5rem;
+        padding-left: 1rem;
+        border-left: 1px solid rgba(255, 255, 255, .3);
+    }
+}
+
+.btn-ingresar {
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 600;
+    padding: .4rem 1.1rem;
+}
+
+.btn-ingresar:hover {
+    background: #fff;
+    color: var(--es-oscuro);
+}
+
+/* LOGOTIPO DE LA BARRA DE NAVEGACIÓN */
+.navbar-es .navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin-right: 1rem;
+}
+
+.navbar-es .logo-navbar {
+    display: block;
+    width: 200px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 575px) {
+    .navbar-es .logo-navbar {
+        width: 145px;
+        height: 50px;
+    }
+}
+
+
+/* ---------- Botones del sistema ---------- */
+.btn-es,
+.btn-es-outline {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    padding: .65rem 1.4rem;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.btn-es {
+    border: 1px solid var(--es-oscuro-suave);
+    background-color: var(--es-oscuro-suave);
+    color: #fff;
+}
+
+.btn-es:hover,
+.btn-es:focus {
+    border-color: var(--es-oscuro);
+    background-color: var(--es-oscuro);
+    color: #fff;
+}
+
+.btn-es-outline {
+    border: 1px solid #6c757d;
+    background-color: transparent;
+    color: var(--es-oscuro-suave);
+}
+
+.btn-es-outline:hover:not(:disabled),
+.btn-es-outline:focus:not(:disabled) {
+    border-color: var(--es-oscuro-suave);
+    background-color: var(--es-oscuro-suave);
+    color: #fff;
+}
+
+/* ---------- Encabezado de página interna ---------- */
+.encabezado-pagina {
+
+    margin-bottom: 2rem;
+    padding: 2.25rem 0;
+    background-color: var(--es-fondo-alt);
+    border-bottom: 1px solid var(--es-borde);
+}
+
+.encabezado-pagina h1 {
+    margin-bottom: .4rem;
+    color: var(--es-oscuro);
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.encabezado-pagina p:last-child {
+    margin-bottom: 0;
+    color: var(--es-texto-suave);
+    font-size: .95rem;
+}
+
+/* ---------- Panel blanco con borde ---------- */
+.panel-es {
+    padding: 1rem 1.25rem;
+    background-color: var(--es-blanco);
+    border: 1px solid var(--es-borde);
+}
+
+/* ---------- Tarjeta de producto (catálogo) ---------- */
+.producto-card {
+    border: 1px solid var(--es-borde);
+    background-color: var(--es-blanco);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+
+.producto-card:hover {
+    border-color: #777;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .08);
+}
+
+.producto-categoria {
+    display: inline-block;
+    margin-bottom: .6rem;
+    padding: .25rem .55rem;
+    background-color: var(--es-fondo-alt);
+    border: 1px solid var(--es-borde);
+    color: var(--es-oscuro-suave);
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.producto-card .card-title {
+    color: var(--es-oscuro);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.producto-sku {
+    margin-bottom: .6rem;
+    color: var(--es-texto-suave);
+    font-size: .78rem;
+}
+
+.producto-precio {
+    color: var(--es-oscuro);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* ---------- Pie de página ---------- */
+.pie-es {
+    margin-top: auto;
+    padding: 2.5rem 0 1rem;
+    background-color: var(--es-oscuro);
+    color: rgba(255, 255, 255, .7);
+    font-size: .875rem;
+}
+
+.pie-es strong {
+    color: #fff;
+}
+
+.pie-es h6 {
+    margin-bottom: .9rem;
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.pie-es p {
+    margin-bottom: .4rem;
+    line-height: 1.6;
+}
+
+.pie-es a {
+    display: block;
+    margin-bottom: .45rem;
+    color: rgba(255, 255, 255, .7);
+    text-decoration: none;
+}
+
+.pie-es a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Acceso del personal (pie de página) */
+.pie-es .btn-pie-personal {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .6rem;
+    padding: .55rem 1rem;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: var(--es-radio);
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.pie-es .btn-pie-personal:hover {
+    background-color: #fff;
+    color: var(--es-oscuro);
+    text-decoration: none;
+}
+
+.pie-es hr {
+    margin: 1.75rem 0 1rem;
+    border-color: rgba(255, 255, 255, .15);
+    opacity: 1;
+}
+
+.pie-es .copyright {
+    margin: 0;
+    color: rgba(255, 255, 255, .5);
+    font-size: .75rem;
+    text-align: center;
+}
+
+/* ===== Paginación de la tabla de productos ===== */
+
+#tablaProductos {
+    width: 100% !important;
+}
+
+.dt-container .dt-paging .page-link {
+    color: var(--es-oscuro-suave);
+    border-radius: var(--es-radio);
+}
+
+.dt-container .dt-paging .page-item.active .page-link {
+    background-color: var(--es-oscuro-suave);
+    border-color: var(--es-oscuro-suave);
+    color: #fff;
+}
+
+.dt-container .dt-paging .page-link:hover {
+    color: var(--es-oscuro);
+    background-color: var(--es-fondo-alt);
+}
+
+.dt-container .dt-length select,
+.dt-container .dt-search input {
+    border: 1px solid var(--es-borde);
+    border-radius: var(--es-radio);
+    padding: .35rem .6rem;
+}
+
+.dt-container .dt-info {
+    color: var(--es-texto-suave);
+    font-size: .875rem;
+}
+
+/* =====================================================================
+   RESPONSIVE (celulares)
+   ===================================================================== */
+
+/* ---- Tablas: en pantallas chicas cada fila pasa a ser una tarjeta ----
+   La clase "tabla-apilada" y las etiquetas (data-label) las pone solas el
+   script de recursos.jsp. Para dejar una tabla normal, agréguele "tabla-fija". */
+@media (max-width: 767.98px) {
+
+    .tabla-apilada thead {
+        display: none;
+    }
+
+    .tabla-apilada,
+    .tabla-apilada tbody,
+    .tabla-apilada tfoot,
+    .tabla-apilada tr,
+    .tabla-apilada td,
+    .tabla-apilada th {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla-apilada tbody tr {
+        padding: .65rem 1rem;
+        border-bottom: 1px solid var(--es-borde);
+        background-color: var(--bs-table-bg, #fff);
+    }
+
+    .tabla-apilada tbody tr.fila-inactiva {
+        background-color: #f1f1f1;
+    }
+
+    .tabla-apilada tbody tr:last-child {
+        border-bottom: 0;
+    }
+
+    .tabla-apilada tbody td {
+        position: relative;
+        min-height: 1.6rem;
+        padding: .3rem 0 .3rem 42%;
+        border: 0;
+        text-align: left !important;
+        white-space: normal !important;
+        overflow-wrap: break-word;
+    }
+
+    .tabla-apilada tbody td .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    /* Nombre de la columna, a la izquierda de cada dato */
+    .tabla-apilada tbody td::before {
+        content: attr(data-label);
+        position: absolute;
+        top: .4rem;
+        left: 0;
+        width: 38%;
+        color: var(--es-texto-suave);
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .05em;
+        line-height: 1.3;
+        text-transform: uppercase;
+    }
+
+    /* Celdas sin nombre (botones de acciones) y filas vacías "No hay..." */
+    .tabla-apilada tbody td[data-label=""],
+    .tabla-apilada tbody td[colspan] {
+        padding-left: 0;
+    }
+
+    .tabla-apilada tbody td[data-label=""]::before,
+    .tabla-apilada tbody td[colspan]::before {
+        display: none;
+    }
+
+    .tabla-apilada tbody td[data-label=""] {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        padding-top: .6rem;
+    }
+
+    .tabla-apilada tbody td[colspan] {
+        text-align: center !important;
+    }
+
+    /* Fila de total: "Total ........ S/ 100.00" */
+    .tabla-apilada tfoot tr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: .75rem 1rem;
+        background-color: var(--es-fondo-alt);
+    }
+
+    .tabla-apilada tfoot th {
+        width: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        text-align: left !important;
+    }
+
+    .tabla-apilada tfoot th:empty {
+        display: none;
+    }
+
+    .tabla-apilada tfoot th:nth-last-child(1):not(:first-child),
+    .tabla-apilada tfoot th:nth-last-child(2):not(:first-child):has(+ th:empty) {
+        text-align: right !important;
+    }
+}
+
+/* ---- Pantallas muy chicas: formularios y filtros a todo el ancho ---- */
+@media (max-width: 575.98px) {
+
+    /* Filtros: cada campo ocupa una línea; Filtrar/Limpiar van lado a lado */
+    body .barra-filtros .form-control,
+    body .barra-filtros .form-select {
+        flex: 1 1 100%;
+    }
+
+    body .barra-filtros .btn {
+        flex: 1 1 0;
+    }
+
+    /* Buscadores armados con <form> (p. ej. Proveedores): el campo ocupa su propia línea */
+    .barra-filtros > form {
+        flex-wrap: wrap;
+    }
+
+    /* Botón principal del encabezado ("Nuevo producto", etc.) */
+    .encabezado-pagina .btn-es {
+        width: 100%;
+    }
+
+    /* Campos con ancho fijo en px (cobro y entrega de pedidos) */
+    .form-select[style*="width"],
+    .form-control[style*="width"] {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    .modal-dialog {
+        margin: .75rem;
+    }
+}
+/* ---------- Pago en línea con Yape / Plin ---------- */
+.qr-pago {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    padding: .5rem;
+    background: #fff;
+    border: 1px solid var(--es-borde);
+}
+
+.monto-qr {
+    color: var(--es-oscuro);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* Botones Yape / Plin: el elegido se ve "encendido" */
+.btn-check:checked + .btn-es-outline {
+    border-color: var(--es-oscuro-suave);
+    background-color: var(--es-oscuro-suave);
+    color: #fff;
+}
+
+.vista-previa-captura {
+    max-height: 260px;
+}
+
+/* Captura de pago en la bandeja interna */
+.comprobante-mini {
+    max-width: 100%;
+    max-height: 130px;
+    border: 1px solid var(--es-borde);
+    background: #fff;
+    cursor: zoom-in;
+}
+
+/* ---------- Bandeja de pedidos: fila resumen desplegable ---------- */
+.pedido-resumen {
+    display: grid;
+    grid-template-columns:
+        minmax(7.5rem, 8.5rem)   /* N.° y fecha */
+        minmax(6.5rem, 7.5rem)   /* Código */
+        minmax(11rem, 1.4fr)     /* Cliente (crece de forma pareja) */
+        minmax(12.5rem, 1.2fr)   /* Forma de pago */
+        minmax(6.5rem, 7.5rem)   /* Total y cantidad */
+        auto                     /* Badge de estado (si va dentro) */
+        auto;                    /* Chevron */
+    align-items: center;
+    gap: .5rem 1.25rem;
+    width: 100%;
+    padding: .85rem 1.1rem;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    text-align: left;
+}
+
+.pedido-resumen:hover {
+    background-color: var(--es-fondo-alt);
+}
+
+.pedido-col {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    min-width: 0; /* Evita que textos largos rompan el grid */
+}
+
+.pedido-col-pago {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pedido-col-total {
+    align-items: flex-end;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.pedido-chevron {
+    margin-left: auto;
+    transition: transform .2s ease;
+}
+
+.pedido-resumen[aria-expanded="true"] .pedido-chevron {
+    transform: rotate(180deg);
+}
+
+/* Ajuste responsive para pantallas estrechas */
+@media (max-width: 900px) {
+    .pedido-resumen {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .pedido-col-pago {
+        white-space: normal;
+        min-width: 11rem;
+    }
+}
+
+/* =====================================================
+   MÓDULO DE VENTAS
+===================================================== */
+
+
+/* FORMULARIO DE VENTA */
+
+#modalVenta .modal-content {
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#modalVenta .modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+#modalVenta .modal-body {
+    padding: 22px;
+}
+
+#modalVenta .form-label {
+    margin-bottom: 6px;
+    font-size: .875rem;
+    font-weight: 600;
+    color: #343a40;
+}
+
+#modalVenta .form-control,
+#modalVenta .form-select {
+    min-height: 40px;
+    font-size: .9rem;
+}
+
+#modalVenta hr {
+    border-color: #e5e7eb;
+    opacity: 1;
+}
+
+/* TABLA DE PRODUCTOS */
+
+.venta-tabla {
+    margin-bottom: 0;
+    font-size: .875rem;
+}
+
+.venta-tabla thead th {
+    padding: 12px 10px;
+    background: #f1f3f5;
+    color: #343a40;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.venta-tabla tbody td {
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.venta-tabla tbody tr {
+    background: #fff;
+}
+
+.venta-tabla .form-control,
+.venta-tabla .form-select {
+    min-height: 38px;
+    font-size: .875rem;
+}
+
+.venta-total-box {
+    min-width: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    padding: 14px 18px;
+    background: #f1f3f5;
+    border: 1px solid #dee2e6;
+    border-radius: 7px;
+}
+
+.venta-total-box span {
+    color: #6c757d;
+    font-size: .85rem;
+}
+
+.venta-total-box strong {
+    color: #212529;
+    font-size: 1.4rem;
+}
+.venta-tabla {
+    width: 100%;
+    min-width: 700px;
+}
+
+.venta-tabla tbody td {
+    vertical-align: middle;
+}
+
+.venta-tabla .venta-stock {
+    display: block;
+    margin-top: 4px;
+    font-size: .75rem;
+}
+
+.venta-tabla .venta-precio {
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+/* TABLET Y CELULAR */
+
+@media (max-width: 767.98px) {
+    #modalVenta .modal-body {
+        padding: 16px;
+    }
+
+    #modalVenta .modal-dialog {
+        margin: 10px;
+    }
+
+    .venta-tabla {
+        min-width: 700px;
+    }
+
+    .venta-total-box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #modalVenta .modal-header {
+        padding: 14px 16px;
+    }
+
+    #modalVenta .modal-body {
+        padding: 14px;
+    }
+
+    #modalVenta .modal-footer {
+        padding: 12px 14px;
+    }
+
+    #modalVenta .modal-footer .btn {
+        flex: 1;
+    }
+
+}  /* ===============Cierre estilo para modulode bentas===================*/
+
+
+/* =========================================================
+   MÓDULO DE PROVEEDORES
+   Estilos exclusivos de la gestión de proveedores.
+   ========================================================= */
+
+/* ---------- Barra de búsqueda ---------- */
+
+.proveedores-filtros {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.proveedores-busqueda {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 680px;
+    gap: 10px;
+}
+
+.proveedores-busqueda .form-control {
+    min-width: 180px;
+    height: 42px;
+    border-color: #d5d9dd;
+    font-size: .9rem;
+}
+
+.proveedores-busqueda .btn {
+    height: 42px;
+    white-space: nowrap;
+    padding: 0 18px;
+}
+
+/* ---------- Panel principal ---------- */
+
+.panel-es:has(.tabla-es) {
+    overflow: hidden;
+    padding: 0;
+    background-color: #fff;
+    border: 1px solid #dfe3e7;
+}
+
+/* ---------- Tabla ---------- */
+
+.tabla-es {
+    width: 100%;
+    min-width: 950px;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #fff;
+}
+
+/* Encabezados */
+.tabla-es thead th {
+    height: 52px;
+    padding: 14px 20px;
+    background-color: #f1f3f5;
+    color: #343a40;
+    border-bottom: 1px solid #dfe3e7;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Celdas */
+.tabla-es tbody td {
+    height: 62px;
+    padding: 13px 20px;
+    color: #495057;
+    border-bottom: 1px solid #edf0f2;
+    font-size: .88rem;
+    vertical-align: middle;
+}
+
+/* Primera columna */
+.tabla-es thead th:first-child,
+.tabla-es tbody td:first-child {
+    padding-left: 24px;
+}
+
+/* Última columna */
+.tabla-es thead th:last-child,
+.tabla-es tbody td:last-child {
+    padding-right: 24px;
+}
+
+/* Efecto al pasar el cursor */
+.tabla-es.table-hover tbody tr:hover > * {
+    background-color: #f7f9fb;
+    color: #343a40;
+}
+
+/* Última fila */
+.tabla-es tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Identificador */
+.tabla-es tbody td:first-child {
+    color: #6c757d;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Evita que los datos cortos se partan */
+.tabla-es tbody td:nth-child(1),
+.tabla-es tbody td:nth-child(2),
+.tabla-es tbody td:nth-child(5) {
+    white-space: nowrap;
+}
+
+/* Correo y razón social */
+.tabla-es tbody td:nth-child(3),
+.tabla-es tbody td:nth-child(6) {
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Acciones ---------- */
+
+.proveedores-acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.proveedores-acciones form {
+    margin: 0;
+}
+
+.proveedores-acciones .btn {
+    min-width: 88px;
+    height: 34px;
+    padding: 5px 10px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+/* ---------- Paginación ---------- */
+
+.proveedores-paginacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    min-height: 68px;
+    padding: 14px 22px;
+    background-color: #fff;
+    border-top: 1px solid #e9ecef;
+}
+
+.proveedores-paginacion .pagination {
+    margin: 0;
+}
+
+.proveedores-paginacion .page-link {
+    min-width: 34px;
+    padding: 7px 10px;
+    color: #343a40;
+    text-align: center;
+    border-color: #dee2e6;
+}
+
+.proveedores-paginacion .page-item.active .page-link {
+    background-color: #343a40;
+    border-color: #343a40;
+    color: #fff;
+}
+
+.proveedores-paginacion .page-item:not(.active) .page-link:hover {
+    background-color: #f1f3f5;
+    color: #212529;
+}
+
+/* ---------- Modal de proveedores ---------- */
+
+#modalProveedor .modal-dialog {
+    max-width: 760px;
+}
+
+#modalProveedor .modal-content,
+#modalEliminar .modal-content {
+    overflow: hidden;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+}
+
+#modalProveedor .modal-header,
+#modalEliminar .modal-header {
+    padding: 18px 24px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+#modalProveedor .modal-title,
+#modalEliminar .modal-title {
+    color: #212529;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+#modalProveedor .modal-body {
+    padding: 24px;
+}
+
+#modalProveedor .form-label {
+    margin-bottom: 7px;
+    color: #343a40;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+#modalProveedor .form-control {
+    min-height: 40px;
+    border-color: #d5d9dd;
+    font-size: .9rem;
+}
+
+#modalProveedor .form-control:focus {
+    border-color: #6c757d;
+    box-shadow: 0 0 0 .15rem rgba(52, 58, 64, .12);
+}
+
+#modalProveedor .modal-footer,
+#modalEliminar .modal-footer {
+    padding: 14px 24px;
+    background-color: #fafafa;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Selector de cantidad de registros en proveedores */
+.proveedores-tamano {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--es-texto-suave);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.proveedores-tamano select {
+    width: 72px;
+    border-radius: var(--es-radio);
+    border-color: var(--es-borde);
+    font-size: 13px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 767.98px) {
+    .proveedores-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .proveedores-busqueda {
+        max-width: none;
+        flex-wrap: wrap;
+    }
+
+    .proveedores-paginacion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .proveedores-paginacion nav {
+        width: 100%;
+    }
+
+    .proveedores-paginacion .pagination {
+        flex-wrap: wrap;
+    }
+
+    #modalProveedor .modal-body {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .proveedores-busqueda {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .proveedores-busqueda input[type="search"] {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .proveedores-busqueda .btn {
+        width: 100%;
+    }
+
+    .proveedores-paginacion {
+        padding: 14px;
+    }
+
+    #modalProveedor .modal-footer .btn {
+        flex: 1;
+    }
+}
+
+/* =====================================================
+   PROVEEDORES: TABLA DE ESCRITORIO Y TARJETAS MÓVILES
+   ===================================================== */
+
+/* Por defecto se muestra la tabla tradicional */
+.proveedores-tabla-escritorio {
+    display: block;
+}
+
+.proveedores-lista-movil {
+    display: none;
+}
+
+/* Diseño de cada tarjeta */
+.proveedor-card {
+    background: var(--es-blanco);
+    border: 1px solid var(--es-borde);
+    border-radius: var(--es-radio);
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+/* Cabecera visible de la tarjeta */
+.proveedor-card-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* Oculta el marcador predeterminado del navegador */
+.proveedor-card-cabecera::-webkit-details-marker {
+    display: none;
+}
+
+.proveedor-card-cabecera::marker {
+    content: "";
+}
+
+.proveedor-card-resumen {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.proveedor-card-resumen strong {
+    color: var(--es-texto);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.proveedor-card-resumen span {
+    color: var(--es-texto-suave);
+    font-size: 12px;
+}
+
+.proveedor-card-icono {
+    color: var(--es-texto-suave);
+    font-size: 14px;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+/* Gira la flecha cuando se despliega la tarjeta */
+.proveedor-card[open] .proveedor-card-icono {
+    transform: rotate(180deg);
+}
+
+/* Contenido desplegado: dos columnas de etiqueta y valor */
+.proveedor-card-detalle {
+    border-top: 1px solid var(--es-borde);
+    padding: 5px 15px 13px;
+}
+
+.proveedor-card-campo {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--es-fondo-alt);
+    align-items: start;
+}
+
+.proveedor-card-campo span {
+    color: var(--es-texto-suave);
+    font-size: 12px;
+}
+
+.proveedor-card-campo strong {
+    color: var(--es-texto);
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Botones de acciones */
+.proveedor-card-acciones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 13px;
+}
+
+.proveedor-card-acciones form {
+    margin: 0;
+}
+
+/* =====================================================
+   UNIFICAR TIPOGRAFÍA DE LA PAGINACIÓN DE PROVEEDORES
+   ===================================================== */
+
+.proveedores-info,
+.proveedores-tamano,
+.proveedores-tamano label,
+.proveedores-tamano span,
+.proveedores-tamano select {
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--es-texto-suave);
+}
+
+.proveedores-info strong {
+    font-weight: 600;
+    color: var(--es-texto);
+}
+
+.proveedores-tamano select {
+    font-weight: 400;
+}
+
+/* Adaptación exclusiva para celulares */
+@media (max-width: 767px) {
+
+    .proveedores-tabla-escritorio {
+        display: none;
+    }
+
+    .proveedores-lista-movil {
+        display: block;
+        padding: 12px;
+    }
+
+}
+
+/* =====================================================
+   EFECTO VISUAL DE TARJETAS DE PROVEEDORES DESPLEGADAS
+   ===================================================== */
+
+/* Transición suave al interactuar con las tarjetas */
+.proveedor-card {
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Resalta la tarjeta cuando está desplegada */
+.proveedor-card[open] {
+    background-color: #f0f6ff;
+    border-color: #8bb8f0;
+    box-shadow: 0 3px 12px rgba(13, 110, 253, 0.12);
+}
+
+/* Cabecera resaltada al desplegar */
+.proveedor-card[open] .proveedor-card-cabecera {
+    background-color: #e2edff;
+}
+
+/* Cambio de color en el icono */
+.proveedor-card[open] .proveedor-card-icono {
+    color: #0d6efd;
+}
+
+/* Efecto al pasar el cursor en computadoras */
+@media (hover: hover) {
+    .proveedor-card-cabecera:hover {
+        background-color: #f1f5fa;
+    }
+
+    .proveedor-card[open] .proveedor-card-cabecera:hover {
+        background-color: #dce9ff;
+    }
+}
+
+/* Efecto al presionar la tarjeta en pantallas táctiles */
+.proveedor-card-cabecera:active {
+    background-color: #dce9ff;
+}
+
+
+/* =====================================================
+   AJUSTE DE BOTONES EN TARJETAS DE PROVEEDORES MÓVILES
+   ===================================================== */
+
+@media (max-width: 767px) {
+
+    .proveedor-card-acciones {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .proveedor-card-acciones .btn {
+        width: auto;
+        min-width: 95px;
+        padding: 6px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+        flex: 0 0 auto;
+    }
+
+    .proveedor-card-acciones form {
+        margin: 0;
+    }
+
+}
+
+
+/* =====================================================
+   PRODUCTOS: DISEÑO RESPONSIVE
+   Tabla para escritorio y tarjetas desplegables en móvil
+   ===================================================== */
+
+/* Por defecto, se muestra la tabla */
+.productos-tabla-escritorio {
+    display: block;
+}
+
+.productos-lista-movil {
+    display: none;
+}
+
+/* Evita que el contenido de la tabla se deforme */
+.productos-tabla-escritorio .table {
+    margin-bottom: 0;
+}
+
+/* Tarjetas individuales */
+.producto-card {
+    margin: 10px;
+    border: 1px solid #dee5ed;
+    border-radius: 10px;
+    background-color: #fff;
+    overflow: hidden;
+    transition: background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Encabezado visible de la tarjeta */
+.producto-card-resumen {
+    display: block;
+    padding: 14px;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* Oculta el marcador predeterminado del navegador */
+.producto-card-resumen::-webkit-details-marker {
+    display: none;
+}
+
+.producto-card-resumen::marker {
+    content: "";
+}
+
+.producto-card-principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.producto-card-identificacion {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.producto-card-nombre {
+    color: #243447;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.producto-card-sku {
+    color: #6c757d;
+    font-size: 0.78rem;
+}
+
+.producto-card-precio {
+    flex-shrink: 0;
+    color: #174a75;
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.producto-card-resumen-inferior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.producto-card-disponible {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.85rem;
+}
+
+.producto-card-flecha {
+    color: #6c757d;
+    transition: transform 0.2s ease;
+}
+
+.producto-card[open] .producto-card-flecha {
+    transform: rotate(180deg);
+}
+
+/* Contenido desplegado */
+.producto-card-detalle {
+    padding: 0 14px 14px;
+    border-top: 1px solid #e8edf2;
+}
+
+.producto-card-descripcion {
+    padding: 12px 0;
+    color: #6c757d;
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+}
+
+.producto-card-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.producto-card-dato {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.producto-card-dato > span:first-child {
+    color: #6c757d;
+    font-size: 0.76rem;
+}
+
+.producto-card-dato strong {
+    color: #273849;
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+}
+
+/* Botones de acciones */
+.producto-card-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e8edf2;
+}
+
+.producto-card-acciones form {
+    margin: 0;
+}
+
+.producto-card-acciones .btn {
+    min-width: 105px;
+}
+
+/* Apariencia de productos inactivos */
+.producto-card.producto-inactivo {
+    background-color: #f5f5f5;
+    border-color: #d9d9d9;
+}
+
+.producto-card.producto-inactivo .producto-card-nombre {
+    color: #6c757d;
+}
+
+/* Colores suaves para alertas de stock */
+.producto-card.producto-agotado:not(.producto-inactivo) {
+    border-left: 4px solid #dc3545;
+}
+
+.producto-card.producto-stock-bajo:not(.producto-inactivo) {
+    border-left: 4px solid #ffc107;
+}
+
+/* Resaltado al desplegar */
+.producto-card[open] {
+    background-color: #f1f7fc;
+    border-color: #b9d5eb;
+    box-shadow: 0 3px 10px rgba(30, 75, 110, 0.09);
+}
+
+/* En celulares se reemplaza la tabla por las tarjetas */
+@media (max-width: 767.98px) {
+    .productos-tabla-escritorio {
+        display: none;
+    }
+
+    .productos-lista-movil {
+        display: block;
+        padding: 1px 0;
+    }
+}
+
+/* En pantallas pequeñas se ordenan mejor los botones */
+@media (max-width: 380px) {
+    .producto-card-acciones {
+        flex-direction: row;
+    }
+
+    .producto-card-acciones .btn,
+    .producto-card-acciones form,
+    .producto-card-acciones form .btn {
+        width: 100%;
+    }
+}
+/* =====================================================
+   PRODUCTOS: BOTONES DE ACCIONES CON TAMAÑO UNIFORME
+   Aplica tanto a escritorio como a dispositivos móviles
+   ===================================================== */
+
+.productos-tabla-escritorio td:last-child .btn-editar,
+.productos-tabla-escritorio td:last-child form button,
+.producto-card-acciones .btn-editar,
+.producto-card-acciones form button {
+    width: 115px;
+    min-width: 115px;
+    height: 34px;
+    padding: 6px 8px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
