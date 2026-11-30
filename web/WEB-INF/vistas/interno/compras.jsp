@@ -65,6 +65,279 @@
                 resize: vertical;
                 min-height: 110px;
             }
+
+            /* =====================================================
+               DISEÑO RESPONSIVE DEL MÓDULO DE COMPRAS
+               ===================================================== */
+
+            /* Presentaciones del historial */
+            .compras-escritorio {
+                display: block;
+            }
+
+            .compras-movil {
+                display: none;
+            }
+
+            /* Panel de filtros */
+            .compras-filtros {
+                border: 1px solid var(--es-borde);
+                border-radius: var(--es-radio);
+                background: var(--es-blanco);
+                padding: 18px;
+                margin-bottom: 20px;
+            }
+
+            .compras-filtros .form-control,
+            .compras-filtros .form-select {
+                min-width: 0;
+            }
+
+            /* Botones de acciones de la tabla */
+            #tablaCompras .compra-acciones .btn {
+                width: 115px;
+                min-width: 115px;
+                height: 35px;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+                padding: 5px 8px;
+            }
+
+            /* Tarjetas del historial */
+            .compra-card {
+                background: var(--es-blanco);
+                border: 1px solid var(--es-borde);
+                border-radius: var(--es-radio);
+                padding: 16px;
+                margin-bottom: 12px;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+            }
+
+            .compra-card:last-child {
+                margin-bottom: 0;
+            }
+
+            .compra-card-cabecera {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 10px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid var(--es-fondo-alt);
+            }
+
+            .compra-card-numero {
+                font-size: 1rem;
+                font-weight: 700;
+                color: var(--es-oscuro);
+                margin: 0;
+            }
+
+            .compra-card-datos {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+                padding: 14px 0;
+            }
+
+            .compra-card-dato {
+                min-width: 0;
+            }
+
+            .compra-card-dato small {
+                display: block;
+                color: var(--es-texto-suave);
+                font-size: .8rem;
+                margin-bottom: 4px;
+            }
+
+            .compra-card-dato strong {
+                display: block;
+                color: var(--es-texto);
+                overflow-wrap: anywhere;
+                font-size: .9rem;
+            }
+
+            .compra-card-total {
+                border-top: 1px solid var(--es-fondo-alt);
+                padding-top: 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                font-weight: 700;
+            }
+
+            .compra-card-acciones {
+                display: flex;
+                gap: 8px;
+                margin-top: 14px;
+            }
+
+            .compra-card-acciones .btn {
+                width: 115px;
+                min-width: 115px;
+                height: 36px;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .compra-card-acciones form {
+                display: inline-flex;
+            }
+
+            /* Paginación */
+            .compras-paginacion {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+                padding: 18px 0;
+                margin-top: 15px;
+                border-top: 1px solid var(--es-borde);
+            }
+
+            .compras-paginacion .pagination {
+                margin-bottom: 0;
+            }
+
+            /* Formulario dinámico de productos */
+            .compra-fila {
+                border-bottom: 1px solid var(--es-fondo-alt);
+                padding-bottom: 12px;
+            }
+
+            .compra-fila .form-label {
+                font-size: .875rem;
+                font-weight: 600;
+            }
+
+            .compra-fila .btn-eliminar-producto {
+                height: 38px;
+            }
+
+            /* =====================================================
+               TABLET Y CELULAR
+               ===================================================== */
+            @media (max-width: 767.98px) {
+
+                .compras-escritorio {
+                    display: none;
+                }
+
+                .compras-movil {
+                    display: block;
+                }
+
+                .encabezado-pagina .container-fluid {
+                    align-items: stretch !important;
+                }
+
+                .encabezado-pagina .btn-es {
+                    width: 100%;
+                    justify-content: center;
+                }
+
+                .compras-filtros {
+                    padding: 14px;
+                }
+
+                .compras-filtros .input-group {
+                    width: 100%;
+                }
+
+                .compras-filtros .input-group select {
+                    max-width: 120px !important;
+                }
+
+                .compras-filtros .btn {
+                    flex: 1;
+                }
+
+                .compra-card-acciones {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .compra-card-acciones .btn {
+                    width: 100%;
+                    min-width: 0;
+                }
+
+                .compra-card-acciones form {
+                    display: flex;
+                    width: 100%;
+                }
+
+                .compras-paginacion {
+                    flex-direction: column;
+                    align-items: stretch;
+                    text-align: center;
+                }
+
+                .compras-paginacion form {
+                    justify-content: center;
+                }
+
+                .compras-paginacion nav {
+                    display: flex;
+                    justify-content: center;
+                }
+
+                /* Los productos del formulario se apilan en móviles. */
+                .compra-fila {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 10px;
+                }
+
+                .compra-campo,
+                .compra-campo-producto {
+                    flex: 1 1 auto;
+                    width: 100%;
+                    min-width: 0;
+                }
+
+                .compra-fila .btn-eliminar-producto {
+                    width: 100%;
+                }
+
+                #modalNuevaCompra .modal-footer,
+                #modalAnularCompra .modal-footer {
+                    display: flex;
+                    flex-wrap: wrap;
+                }
+
+                #modalNuevaCompra .modal-footer .btn,
+                #modalAnularCompra .modal-footer .btn {
+                    flex: 1;
+                }
+
+                .detalle-dato {
+                    min-height: auto;
+                }
+            }
+
+            @media (max-width: 360px) {
+                .compra-card {
+                    padding: 12px;
+                }
+
+                .compra-card-datos {
+                    grid-template-columns: 1fr;
+                }
+
+                .compra-card-acciones {
+                    grid-template-columns: 1fr;
+                }
+            }
+
         </style>
     </head>
 
@@ -192,171 +465,293 @@
                     </form>
                 </div>
 
-                <h2 class="h5 px-4 pt-4 mb-3">Historial de compras</h2>
+                <%-- =====================================================
+                     HISTORIAL DE COMPRAS
+                     ===================================================== --%>
 
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0 tabla-es">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Fecha</th>
-                                <th>Proveedor</th>
-                                <th>Total</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <c:forEach var="co" items="${compras}">
+                <h2 class="h5 pt-3 mb-3" id="historial">
+                    <i class="bi bi-clock-history me-1"></i>
+                    Historial de compras
+                </h2>
+
+                <%-- PRESENTACIÓN PARA COMPUTADORAS: TABLA --%>
+                <div class="panel-es p-0 compras-escritorio">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 tabla-es"
+                               id="tablaCompras">
+
+                            <thead>
                                 <tr>
-                                    <td>${co.idCompra}</td>
-                                    <td><c:out value="${co.fecha}"/></td>
-                                    <td><c:out value="${co.proveedor}"/></td>
-                                    <td>S/ ${co.total}</td>
-                                    <td>
-                                        <span class="badge ${co.anulada ? 'text-bg-secondary' : 'text-bg-success'}">
-                                            <c:out value="${co.estado}"/>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex flex-wrap gap-2">
-
-                                            <%-- Ver detalle --%>
-                                            <a class="btn btn-sm btn-es-outline"
-                                               href="${ctx}/interno/compras?idCompra=${co.idCompra}${consultaExtra}#historial">
-                                                <i class="bi bi-eye me-1"></i>
-                                                Ver detalle
-                                            </a>
-
-                                            <%-- Anular: solo si todavía está registrada --%>
-                                            <c:if test="${not co.anulada}">
-                                                <button type="button"
-                                                        class="btn btn-sm btn-outline-danger"
-                                                        data-bs-toggle="modal"
-                                                        data-bs-target="#modalAnularCompra"
-                                                        data-id="${co.idCompra}"
-                                                        data-numero="${co.idCompra}">
-                                                    <i class="bi bi-x-circle me-1"></i>
-                                                    Anular
-                                                </button>
-                                            </c:if>
-
-                                        </div>
-                                    </td>
-
+                                    <th>ID</th>
+                                    <th>Fecha</th>
+                                    <th>Proveedor</th>
+                                    <th>RUC</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th class="text-end">Acciones</th>
                                 </tr>
-                            </c:forEach>
-                            <c:if test="${empty compras}">
-                                <tr><td colspan="6">Todavía no hay compras registradas.</td></tr>
-                            </c:if>
-                        </tbody>
-                    </table>
+                            </thead>
+
+                            <tbody>
+                                <c:forEach var="co" items="${compras}">
+                                    <tr>
+                                        <td>
+                                            <strong>#${co.idCompra}</strong>
+                                        </td>
+
+                                        <td>
+                                            <c:out value="${co.fecha}"/>
+                                        </td>
+
+                                        <td>
+                                            <c:out value="${co.proveedor}"/>
+                                        </td>
+
+                                        <td>
+                                            <c:out value="${co.rucProveedor}"/>
+                                        </td>
+
+                                        <td class="text-nowrap">
+                                            S/ ${co.total}
+                                        </td>
+
+                                        <td>
+                                            <span class="badge ${co.anulada ? 'text-bg-secondary' : 'text-bg-success'}">
+                                                <c:out value="${co.estado}"/>
+                                            </span>
+                                        </td>
+
+                                        <td class="text-end text-nowrap">
+                                            <div class="compra-acciones">
+
+                                                <a class="btn btn-sm btn-es-outline"
+                                                   href="${ctx}/interno/compras?idCompra=${co.idCompra}${consultaExtra}#historial">
+                                                    <i class="bi bi-eye"></i>
+                                                    Ver detalle
+                                                </a>
+
+                                                <c:if test="${not co.anulada}">
+                                                    <button type="button"
+                                                            class="btn btn-sm btn-outline-danger"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#modalAnularCompra"
+                                                            data-id="${co.idCompra}"
+                                                            data-numero="${co.idCompra}">
+                                                        <i class="bi bi-x-circle"></i>
+                                                        Anular
+                                                    </button>
+                                                </c:if>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </c:forEach>
+
+                                <c:if test="${empty compras}">
+                                    <tr>
+                                        <td colspan="7" class="text-center text-secondary py-4">
+                                            <i class="bi bi-cart-x me-1"></i>
+                                            Todavía no hay compras registradas.
+                                        </td>
+                                    </tr>
+                                </c:if>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
 
-            <!-- ================= Paginación del historial ================= -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 border-top">
+                <%-- PRESENTACIÓN PARA CELULARES: TARJETAS --%>
+                <div class="compras-movil" id="listaComprasMovil">
 
-                <!-- Información de registros -->
-                <div class="text-muted small">
-                    Mostrando
-                    <strong>${pag.desde}</strong> -
-                    <strong>${pag.hasta}</strong>
-                    de
-                    <strong>${pag.total}</strong> compras
-                </div>
+                    <c:forEach var="co" items="${compras}">
+                        <article class="compra-card">
 
-                <!-- Tamaño de página -->
-                <form action="${ctx}/interno/compras#historial"
-                      method="get"
-                      class="d-flex align-items-center gap-2">
+                            <%-- Número y estado de la compra. --%>
+                            <div class="compra-card-cabecera">
+                                <h3 class="compra-card-numero">
+                                    Compra #${co.idCompra}
+                                </h3>
 
-                    <span class="small text-muted">Mostrar:</span>
+                                <span class="badge ${co.anulada ? 'text-bg-secondary' : 'text-bg-success'}">
+                                    <c:out value="${co.estado}"/>
+                                </span>
+                            </div>
 
-                    <c:forEach items="${filtro.parametros}" var="param">
-                        <input type="hidden"
-                               name="${param.key}"
-                               value="<c:out value='${param.value}'/>">
+                            <%-- Información del proveedor y registro. --%>
+                            <div class="compra-card-datos">
+
+                                <div class="compra-card-dato">
+                                    <small>
+                                        <i class="bi bi-calendar3 me-1"></i>Fecha
+                                    </small>
+                                    <strong>
+                                        <c:out value="${co.fecha}"/>
+                                    </strong>
+                                </div>
+
+                                <div class="compra-card-dato">
+                                    <small>
+                                        <i class="bi bi-building me-1"></i>Proveedor
+                                    </small>
+                                    <strong>
+                                        <c:out value="${co.proveedor}"/>
+                                    </strong>
+                                </div>
+
+                                <div class="compra-card-dato">
+                                    <small>RUC</small>
+                                    <strong>
+                                        <c:out value="${co.rucProveedor}"/>
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <%-- Total de la compra. --%>
+                            <div class="compra-card-total">
+                                <span>Total de la compra</span>
+                                <strong>S/ ${co.total}</strong>
+                            </div>
+
+                            <%-- Acciones disponibles. --%>
+                            <div class="compra-card-acciones">
+
+                                <a class="btn btn-sm btn-es-outline"
+                                   href="${ctx}/interno/compras?idCompra=${co.idCompra}${consultaExtra}#historial">
+                                    <i class="bi bi-eye"></i>
+                                    Ver detalle
+                                </a>
+
+                                <c:if test="${not co.anulada}">
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalAnularCompra"
+                                            data-id="${co.idCompra}"
+                                            data-numero="${co.idCompra}">
+                                        <i class="bi bi-x-circle"></i>
+                                        Anular
+                                    </button>
+                                </c:if>
+
+                            </div>
+
+                        </article>
                     </c:forEach>
 
-                    <select name="tam"
-                            class="form-select form-select-sm"
-                            style="width: 85px;"
-                            onchange="this.form.submit()">
+                    <c:if test="${empty compras}">
+                        <div class="panel-es text-center text-secondary py-4">
+                            <i class="bi bi-cart-x fs-3 d-block mb-2"></i>
+                            Todavía no hay compras registradas.
+                        </div>
+                    </c:if>
 
-                        <option value="10" ${pag.tam == 10 ? 'selected' : ''}>10</option>
-                        <option value="25" ${pag.tam == 25 ? 'selected' : ''}>25</option>
-                        <option value="50" ${pag.tam == 50 ? 'selected' : ''}>50</option>
+                </div>
 
-                    </select>
 
-                    <span class="small text-muted">por página</span>
-                </form>
+                <!-- ================= Paginación del historial ================= -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 border-top">
 
-                <!-- Navegación -->
-                <nav aria-label="Paginación del historial">
-                    <ul class="pagination pagination-sm mb-0">
+                    <!-- Información de registros -->
+                    <div class="text-muted small">
+                        Mostrando
+                        <strong>${pag.desde}</strong> -
+                        <strong>${pag.hasta}</strong>
+                        de
+                        <strong>${pag.total}</strong> compras
+                    </div>
 
-                        <!-- Anterior -->
-                        <c:url var="urlAnterior" value="/interno/compras">
-                            <c:param name="pagina" value="${pag.pagina - 1}"/>
-                            <c:param name="tam" value="${pag.tam}"/>
-                            <c:forEach items="${filtro.parametros}" var="param">
-                                <c:param name="${param.key}" value="${param.value}"/>
-                            </c:forEach>
-                        </c:url>
+                    <!-- Tamaño de página -->
+                    <form action="${ctx}/interno/compras#historial"
+                          method="get"
+                          class="d-flex align-items-center gap-2">
 
-                        <li class="page-item ${pag.pagina <= 1 ? 'disabled' : ''}">
-                            <a class="page-link"
-                               href="${urlAnterior}#historial"
-                               aria-label="Anterior">
-                                <i class="bi bi-chevron-left"></i>
-                            </a>
-                        </li>
+                        <span class="small text-muted">Mostrar:</span>
 
-                        <!-- Números de página: máximo cinco visibles -->
-                        <c:forEach begin="${pag.pagina > 2 ? pag.pagina - 2 : 1}"
-                                   end="${pag.pagina + 2 < pag.totalPaginas ? pag.pagina + 2 : pag.totalPaginas}"
-                                   var="i">
+                        <c:forEach items="${filtro.parametros}" var="param">
+                            <input type="hidden"
+                                   name="${param.key}"
+                                   value="<c:out value='${param.value}'/>">
+                        </c:forEach>
 
-                            <c:url var="urlNumero" value="/interno/compras">
-                                <c:param name="pagina" value="${i}"/>
+                        <select name="tam"
+                                class="form-select form-select-sm"
+                                style="width: 85px;"
+                                onchange="this.form.submit()">
+
+                            <option value="10" ${pag.tam == 10 ? 'selected' : ''}>10</option>
+                            <option value="25" ${pag.tam == 25 ? 'selected' : ''}>25</option>
+                            <option value="50" ${pag.tam == 50 ? 'selected' : ''}>50</option>
+
+                        </select>
+
+                        <span class="small text-muted">por página</span>
+                    </form>
+
+                    <!-- Navegación -->
+                    <nav aria-label="Paginación del historial">
+                        <ul class="pagination pagination-sm mb-0">
+
+                            <!-- Anterior -->
+                            <c:url var="urlAnterior" value="/interno/compras">
+                                <c:param name="pagina" value="${pag.pagina - 1}"/>
                                 <c:param name="tam" value="${pag.tam}"/>
                                 <c:forEach items="${filtro.parametros}" var="param">
                                     <c:param name="${param.key}" value="${param.value}"/>
                                 </c:forEach>
                             </c:url>
 
-                            <li class="page-item ${pag.pagina == i ? 'active' : ''}">
-                                <a class="page-link" href="${urlNumero}#historial">
-                                    ${i}
+                            <li class="page-item ${pag.pagina <= 1 ? 'disabled' : ''}">
+                                <a class="page-link"
+                                   href="${urlAnterior}#historial"
+                                   aria-label="Anterior">
+                                    <i class="bi bi-chevron-left"></i>
                                 </a>
                             </li>
 
-                        </c:forEach>
+                            <!-- Números de página: máximo cinco visibles -->
+                            <c:forEach begin="${pag.pagina > 2 ? pag.pagina - 2 : 1}"
+                                       end="${pag.pagina + 2 < pag.totalPaginas ? pag.pagina + 2 : pag.totalPaginas}"
+                                       var="i">
 
-                        <!-- Siguiente -->
-                        <c:url var="urlSiguiente" value="/interno/compras">
-                            <c:param name="pagina" value="${pag.pagina + 1}"/>
-                            <c:param name="tam" value="${pag.tam}"/>
-                            <c:forEach items="${filtro.parametros}" var="param">
-                                <c:param name="${param.key}" value="${param.value}"/>
+                                <c:url var="urlNumero" value="/interno/compras">
+                                    <c:param name="pagina" value="${i}"/>
+                                    <c:param name="tam" value="${pag.tam}"/>
+                                    <c:forEach items="${filtro.parametros}" var="param">
+                                        <c:param name="${param.key}" value="${param.value}"/>
+                                    </c:forEach>
+                                </c:url>
+
+                                <li class="page-item ${pag.pagina == i ? 'active' : ''}">
+                                    <a class="page-link" href="${urlNumero}#historial">
+                                        ${i}
+                                    </a>
+                                </li>
+
                             </c:forEach>
-                        </c:url>
 
-                        <li class="page-item ${pag.pagina >= pag.totalPaginas ? 'disabled' : ''}">
-                            <a class="page-link"
-                               href="${urlSiguiente}#historial"
-                               aria-label="Siguiente">
-                                <i class="bi bi-chevron-right"></i>
-                            </a>
-                        </li>
+                            <!-- Siguiente -->
+                            <c:url var="urlSiguiente" value="/interno/compras">
+                                <c:param name="pagina" value="${pag.pagina + 1}"/>
+                                <c:param name="tam" value="${pag.tam}"/>
+                                <c:forEach items="${filtro.parametros}" var="param">
+                                    <c:param name="${param.key}" value="${param.value}"/>
+                                </c:forEach>
+                            </c:url>
 
-                    </ul>
-                </nav>
+                            <li class="page-item ${pag.pagina >= pag.totalPaginas ? 'disabled' : ''}">
+                                <a class="page-link"
+                                   href="${urlSiguiente}#historial"
+                                   aria-label="Siguiente">
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            </li>
 
-            </div>
-            <!-- ================= Fin de paginación ================= -->
+                        </ul>
+                    </nav>
+
+                </div>
+                <!-- ================= Fin de paginación ================= -->
         </main>
 
         <%-- ================= Modal: Detalle de compra ================= --%>
