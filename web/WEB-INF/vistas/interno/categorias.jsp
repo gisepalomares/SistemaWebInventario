@@ -161,6 +161,64 @@
                     grid-template-columns: 1fr;
                 }
             }
+
+            /* =====================================================
+               BOTONES DE ACCIONES CON TAMAÑO UNIFORME
+               ===================================================== */
+
+            /* Acciones de la tabla en pantalla completa. */
+            #tablaCategorias .btn {
+                width: 115px;
+                min-width: 115px;
+                height: 34px;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+                padding: 5px 8px;
+                margin-left: 3px;
+            }
+
+            /* Acciones de las tarjetas. */
+            .categoria-card-acciones {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .categoria-card-acciones .btn {
+                width: 115px;
+                min-width: 115px;
+                height: 36px;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+                padding: 5px 8px;
+            }
+
+            .categoria-card-acciones form {
+                display: inline-flex;
+            }
+
+            /* En celulares se mantienen los botones uniformes. */
+            @media (max-width: 767.98px) {
+                .categoria-card-acciones {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .categoria-card-acciones .btn {
+                    width: 100%;
+                    min-width: 0;
+                }
+
+                .categoria-card-acciones form {
+                    display: flex;
+                    width: 100%;
+                }
+            }
+
         </style>
     </head>
 
@@ -331,10 +389,6 @@
                                     <c:out value="${cat.nombre}"/>
                                 </h2>
 
-                                <span class="badge ${cat.totalProductos gt 0 ? 'text-bg-secondary' : 'text-bg-light border'}">
-                                    <c:out value="${cat.totalProductos}"/>
-                                    <span class="visually-hidden">productos asociados</span>
-                                </span>
                             </div>
 
                             <%-- Descripción de la categoría. --%>
@@ -577,8 +631,8 @@
 
         <script>
             /* =====================================================
-               FUNCIONALIDAD DEL MÓDULO DE CATEGORÍAS
-               ===================================================== */
+             FUNCIONALIDAD DEL MÓDULO DE CATEGORÍAS
+             ===================================================== */
 
             var reabriendo = false;
 
@@ -611,8 +665,8 @@
             });
 
             /* =====================================================
-               BÚSQUEDA EN TABLA Y TARJETAS
-               ===================================================== */
+             BÚSQUEDA EN TABLA Y TARJETAS
+             ===================================================== */
 
             document.getElementById('buscar').addEventListener('input', function () {
 
@@ -620,25 +674,25 @@
 
                 // Filtra las filas de la tabla de escritorio.
                 document.querySelectorAll('#tablaCategorias tbody .fila-categoria')
-                    .forEach(function (fila) {
+                        .forEach(function (fila) {
 
-                        var contenido = fila.textContent.toLowerCase();
-                        fila.style.display = contenido.indexOf(texto) !== -1 ? '' : 'none';
-                    });
+                            var contenido = fila.textContent.toLowerCase();
+                            fila.style.display = contenido.indexOf(texto) !== -1 ? '' : 'none';
+                        });
 
                 // Filtra las tarjetas de la presentación móvil.
                 document.querySelectorAll('#listaCategoriasMovil .fila-categoria')
-                    .forEach(function (tarjeta) {
+                        .forEach(function (tarjeta) {
 
-                        var contenido = tarjeta.textContent.toLowerCase();
-                        tarjeta.style.display = contenido.indexOf(texto) !== -1 ? '' : 'none';
-                    });
+                            var contenido = tarjeta.textContent.toLowerCase();
+                            tarjeta.style.display = contenido.indexOf(texto) !== -1 ? '' : 'none';
+                        });
             });
 
             /* =====================================================
-               RECUPERACIÓN DEL FORMULARIO CUANDO EL SERVIDOR
-               DEVUELVE UN ERROR DE VALIDACIÓN
-               ===================================================== */
+             RECUPERACIÓN DEL FORMULARIO CUANDO EL SERVIDOR
+             DEVUELVE UN ERROR DE VALIDACIÓN
+             ===================================================== */
 
             (function () {
 
